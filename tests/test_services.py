@@ -597,4 +597,35 @@ def test_estimate_annual_ownership_cost_zero_mpg(tmp_path, monkeypatch):
         current_year=2026,
     )
 
+def test_estimate_annual_insurance():
+    service = VehicleService(VehicleRepository())
+
+    estimate = service.estimate_annual_insurance(150)
+
+    assert estimate['monthly_insurance'] == 150
+    assert estimate['annual_insurance'] == 1800
+
+
+def test_estimate_annual_insurance_high_premium():
+    service = VehicleService(VehicleRepository())
+
+    estimate = service.estimate_annual_insurance(225)
+
+    assert estimate['monthly_insurance'] == 225
+    assert estimate['annual_insurance'] == 2700
+
+def test_estimate_annual_insurance_zero_premium():
+    service = VehicleService(VehicleRepository())
+
+    estimate = service.estimate_annual_insurance(0)
+
+    assert estimate['monthly_insurance'] == 0
+    assert estimate['annual_insurance'] == 0
+
+def test_estimate_annual_insurance_negative_premium():
+    service = VehicleService(VehicleRepository())
+
+    with pytest.raises(ValueError, match = 'Monthly insurance premium cannot be negative.'):
+        service.estimate_annual_insurance(-150)
+
     

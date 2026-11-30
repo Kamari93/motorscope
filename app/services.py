@@ -4,6 +4,7 @@ from app.analysis import calculate_vehicle_age, calculate_average_annual_mileage
 from app.maintenance import estimate_annual_maintenance_cost
 from app.fuel import estimate_annual_fuel_cost
 from app.ownership import calculate_annual_ownership_cost
+from app.insurance import estimate_annual_insurance_cost
 from datetime import date
 
 '''Coordinate vehicle listing operations and business rules'''
@@ -127,4 +128,13 @@ class VehicleService:
             'vehicle_age': maintenance['vehicle_age'],
             'average_annual_mileage': maintenance['average_annual_mileage'],
             **ownership_cost,
+        }
+
+    def estimate_annual_insurance(self, monthly_premium: float,) -> dict:
+        '''Estimate annual vehicle insurance expenses.'''
+        annual_insurance = estimate_annual_insurance_cost(monthly_premium)
+
+        return {
+            'monthly_insurance': round(monthly_premium, 2),
+            'annual_insurance': annual_insurance,
         }

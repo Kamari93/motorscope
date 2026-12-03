@@ -7,16 +7,17 @@ from app.services import VehicleService
 def display_menu() -> None:
     """Display the main MotorScope menu."""
     print("\n========== MotorScope ==========")
-    print("1. Add vehicle listing")
-    print("2. View all listings")
-    print("3. View listing details")
-    print("4. Update listing")
-    print("5. Delete listing")
-    print("6. Analyze vehicle listing")
-    print("7. Estimate annual maintenance")
-    print("8. Estimate annual fuel expense")
-    print("9. Estimate annual ownership expense")
-    print("0. Exit")
+    print("1.  Add vehicle listing")
+    print("2.  View all listings")
+    print("3.  View listing details")
+    print("4.  Update listing")
+    print("5.  Delete listing")
+    print("6.  Analyze vehicle listing")
+    print("7.  Estimate annual maintenance")
+    print("8.  Estimate annual fuel expense")
+    print("9.  Estimate annual ownership expense")
+    print("10: Estimate insurance expenses")
+    print("0.  Exit")
     print("================================")
 
 def prompt_int(msg: str) -> int:
@@ -307,7 +308,20 @@ def estimate_ownership_cost(service: VehicleService):
     print(f'Total annual cost: ${estimate['total_annual_cost']:,.2f}')
     print(f'Average monthly cost: ${estimate['average_monthly_cost']:,.2f}')
 
+def estimate_insurance(service: VehicleService):
+    '''Display the monthly and annual insurance estimate'''
+    monthly_premium = prompt_float('Enter estimated monthly insurance premium: $')
 
+    try:
+        estimate = service.estimate_annual_insurance(monthly_premium)
+    except ValueError as e:
+        print(f'Invalid input: {e}')
+        return
+
+    print('\nInsurance Expense Estimate')
+    print("---------------------------")
+    print(f'Monthly Insurance: ${estimate['monthly_insurance']:,.2f}')
+    print(f'Annual Insurance: ${estimate['annual_insurance']:,.2f}')
 
 def run_cli(service: VehicleService) -> None:
     '''Run the MotorScope command-line interface.'''
@@ -333,6 +347,8 @@ def run_cli(service: VehicleService) -> None:
             estimate_fuel_cost(service)
         elif choice == '9':
             estimate_ownership_cost(service)
+        elif choice == '10':
+            estimate_insurance(service)
         elif choice == '0':
             print('Thank you for using MotorScope!')
             break
